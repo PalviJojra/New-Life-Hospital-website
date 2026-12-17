@@ -68,7 +68,7 @@ Confirmed with the hospital on 13 October and 17 December 2026, except where a r
 | A6 | Informational pages are **static content** shipped inside the Angular app: Home, About, Vision, Mission and Leadership, Departments, Doctors, Services, Facilities, Patient Information, and Contact. Only the yearly reports are dynamic. Departments, Doctors, Services, and Facilities are treated as informational pages. |
 | A7 | Contact, location, and emergency details are static content, confirmed on 17 December 2026. Phones: +91 9906100631 and +91 9419198038. Email: palvijojra@gmail.com. Emergency: +91 9419198038. Address: NH 44, Anand Vihar, Bari Brahmana, Jammu, Jammu and Kashmir 181133. There is no enquiry form in Phase 1. |
 | A8 | All hosted data stays in India. The Azure region is **Central India**, with South India only if a required service is unavailable there. |
-| A9 | A hospital **administrator** uploads the PDF reports. Until the staff portal exists, that person follows the operator procedure in Section 12. The portal is not part of Phase 1. |
+| A9 | The report administrator is **Sumit**, role Administrator. Sumit uploads, publishes, and unpublishes the PDF reports. Until the staff portal exists, Sumit follows the operator procedure in Section 12. The portal is not part of Phase 1. |
 | A10 | Phase 1 file type is PDF only. Confirmed maximum file size is **25 MB** per PDF. |
 | A11 | A few hospital photos and doctor portraits are included. They are static image assets shipped with the site. There is no photo gallery. |
 | A12 | Monthly hosting spend is kept as low as possible. The MVP uses free tiers and the default Azure hostname. A custom domain is not available. |
@@ -678,7 +678,7 @@ Future portal, used by the hospital administrator:
 4. The report stays unpublished until a publish action sets `IsPublished` and `PublishedDate`.
 5. Public GET endpoints then return it.
 
-Until that portal exists, the hospital administrator:
+Until that portal exists, the report administrator, Sumit (role Administrator):
 
 1. Uploads the PDF to the key pattern above with a private tool.
 2. Inserts or updates the report and file rows, including `ReportType`.
@@ -1063,17 +1063,15 @@ In a sensible order after Phase 1 is live:
 
 Answered on 13 October 2026: hospital identity and Jammu address, India region, ETP (Effluent Treatment Plant) and SMR (Self-Monitoring Report) instead of one annual file, PDF only, administrator uploads, doctors in more than one department, a few photos, lowest hosting cost, no custom domain, and the DPDP Act for Phase 2.
 
-Answered on 17 December 2026: maximum PDF size is 25 MB; Patient Information stays static in the Angular app; Vision, Mission, Leadership, and the other informational pages stay static, and only the yearly ETP and SMR reports are dynamic (ADR-8); contact details are phones +91 9906100631 and +91 9419198038, email palvijojra@gmail.com, and emergency number +91 9419198038.
+Answered on 17 December 2026: maximum PDF size is 25 MB; Patient Information stays static in the Angular app; Vision, Mission, Leadership, and the other informational pages stay static, and only the yearly ETP and SMR reports are dynamic (ADR-8); contact details are phones +91 9906100631 and +91 9419198038, email palvijojra@gmail.com, and emergency number +91 9419198038; and the report administrator is Sumit, role Administrator.
 
-| # | Still open | Why it matters |
-|---|---|---|
-| 1 | Who is the hospital administrator who uploads and publishes reports, and what is their login or contact? | Named operator for the Section 12 procedure and the publish review. |
+No design questions remain open.
 
 ---
 
 ## 25. Implementation Readiness Checklist
 
-Phase 1 implementation can start when the remaining open question is accepted or deferred.
+Design review closed on 17 December 2026. No design questions remain open. The unchecked items below are setup tasks that do not change the design, and they can be completed in parallel with implementation.
 
 - [x] Hospital name, Jammu address, India region, and DPDP classification recorded
 - [x] Reports are ETP (Effluent Treatment Plant) and SMR (Self-Monitoring Report) PDFs, with several files per type and year
@@ -1087,7 +1085,7 @@ Phase 1 implementation can start when the remaining open question is accepted or
 - [x] Informational pages, including vision, mission, and leadership, confirmed as static content; only reports are dynamic (ADR-8)
 - [x] Phone, email, and emergency number supplied (Section 7 A7, FR-9)
 - [ ] Sample PDFs available for tests. A Self-Monitoring Report sample was identified outside the repository. An ETP sample is still needed. Report files stay out of Git.
-- [ ] Hospital administrator named for the Section 12 publish procedure
+- [x] Report administrator named: Sumit, role Administrator (A9, Section 12)
 - [ ] Azure subscription in Central India available
 - [ ] GitHub repository permissions and environment protection set
 - [ ] This document’s out-of-scope list remains intact: no admin portal, no customer history, and no database-backed content in the first build
