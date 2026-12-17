@@ -66,7 +66,7 @@ Confirmed with the hospital on 13 October and 17 December 2026, except where a r
 | A4 | Reports are PDF documents. The database stores the catalogue and the storage key. It does not import report contents. Excel is out of Phase 1. |
 | A5 | A doctor may work in more than one department. This is modelled in the static content, not in a database table. |
 | A6 | Informational pages are **static content** shipped inside the Angular app: Home, About, Vision, Mission and Leadership, Departments, Doctors, Services, Facilities, Patient Information, and Contact. Only the yearly reports are dynamic. Departments, Doctors, Services, and Facilities are treated as informational pages. |
-| A7 | Contact, location, and emergency details are static content. There is no enquiry form in Phase 1. |
+| A7 | Contact, location, and emergency details are static content, confirmed on 17 December 2026. Phones: +91 9906100631 and +91 9419198038. Email: palvijojra@gmail.com. Emergency: +91 9419198038. Address: NH 44, Anand Vihar, Bari Brahmana, Jammu, Jammu and Kashmir 181133. There is no enquiry form in Phase 1. |
 | A8 | All hosted data stays in India. The Azure region is **Central India**, with South India only if a required service is unavailable there. |
 | A9 | A hospital **administrator** uploads the PDF reports. Until the staff portal exists, that person follows the operator procedure in Section 12. The portal is not part of Phase 1. |
 | A10 | Phase 1 file type is PDF only. Confirmed maximum file size is **25 MB** per PDF. |
@@ -129,7 +129,7 @@ Static pages are built from typed content files. They do not call the API.
 | FR-6 | **Services** lists services and a service detail page. A service may be linked to a department. |
 | FR-7 | **Facilities** lists facilities, optionally filtered by category. |
 | FR-8 | **Patient Information** explains how to prepare for a visit, what to bring, and visiting guidance. |
-| FR-9 | **Contact / Location / Emergency** shows address, map link, phone, email, and a clearly marked emergency number. |
+| FR-9 | **Contact / Location / Emergency** shows the Jammu address, a map link, the phone numbers +91 9906100631 and +91 9419198038, the email palvijojra@gmail.com, and a clearly marked emergency number, +91 9419198038. |
 | FR-10 | **Reports** is public and listed in the main navigation. It is the only dynamic section. |
 
 ### Reports
@@ -426,8 +426,8 @@ Unknown routes show a branded not-found page. Slugs are lowercase and hyphenated
 ### Shared components
 
 - Header with the current page indicated, and a mobile menu.
-- Footer with the Jammu address, emergency phone, and a link to reports.
-- Persistent emergency phone on every page.
+- Footer with the Jammu address, phone +91 9906100631, email palvijojra@gmail.com, emergency number +91 9419198038, and a link to reports.
+- Persistent emergency phone (+91 9419198038) on every page.
 - Error state and empty state used by the reports feature.
 - Report viewer used only by Reports: type and year selectors, title, description, PDF frame, and download.
 
@@ -759,7 +759,7 @@ They are not part of the Phase 1 build.
 - Skip link, header, main, footer.
 - Header: hospital name, navigation, emergency phone.
 - Mobile: the same links in a button-controlled menu.
-- Footer: Jammu address, phone, email, emergency number, link to reports.
+- Footer: Jammu address, phone +91 9906100631, email palvijojra@gmail.com, emergency number +91 9419198038, link to reports.
 
 ### Page pattern
 
@@ -1037,6 +1037,7 @@ Recovery order: restore the database to a point when metadata matches the contai
 | The administrator publishes with hand-written SQL | Wrong file, type, or year | Follow the procedure in Section 12. Build the staff portal when uploads become frequent. |
 | Patient data is added to Phase 1 tables or content | DPDP exposure before Phase 2 controls exist | Code review rule: no patient fields in `reports` or in static content, and no patient endpoints without the Phase 2 design. |
 | Static content is out of date | Doctor or contact details are wrong on the live site | Content changes go through pull requests with a review step by the hospital. |
+| The published contact email is a personal Gmail address | Ownership of the inbox is unclear, the address is exposed to spam, and staff turnover can lose access | Accepted for launch as supplied. Move to a hospital-domain mailbox when a domain is available. Update the content file and redeploy. |
 | Repository lives under OneDrive | File locks and noisy Git changes | Keep the Git root stable, exclude build outputs, and prefer a local non-synced clone if locks appear. |
 | Single region outage | Site or reports unavailable | Accepted for this budget. The region stays in India. |
 
@@ -1062,11 +1063,11 @@ In a sensible order after Phase 1 is live:
 
 Answered on 13 October 2026: hospital identity and Jammu address, India region, ETP (Effluent Treatment Plant) and SMR (Self-Monitoring Report) instead of one annual file, PDF only, administrator uploads, doctors in more than one department, a few photos, lowest hosting cost, no custom domain, and the DPDP Act for Phase 2.
 
-Answered on 17 December 2026: maximum PDF size is 25 MB; Patient Information stays static in the Angular app; Vision, Mission, Leadership, and the other informational pages stay static, and only the yearly ETP and SMR reports are dynamic (ADR-8).
+Answered on 17 December 2026: maximum PDF size is 25 MB; Patient Information stays static in the Angular app; Vision, Mission, Leadership, and the other informational pages stay static, and only the yearly ETP and SMR reports are dynamic (ADR-8); contact details are phones +91 9906100631 and +91 9419198038, email palvijojra@gmail.com, and emergency number +91 9419198038.
 
 | # | Still open | Why it matters |
 |---|---|---|
-| 1 | What phone, email, and emergency number should the contact page show? | The street address is confirmed. The phone numbers are not. |
+| 1 | Who is the hospital administrator who uploads and publishes reports, and what is their login or contact? | Named operator for the Section 12 procedure and the publish review. |
 
 ---
 
@@ -1084,7 +1085,7 @@ Phase 1 implementation can start when the remaining open question is accepted or
 - [x] 25 MB maximum PDF size confirmed
 - [x] Patient Information confirmed as static content in the Angular app
 - [x] Informational pages, including vision, mission, and leadership, confirmed as static content; only reports are dynamic (ADR-8)
-- [ ] Phone, email, and emergency number supplied (Section 24, question 1)
+- [x] Phone, email, and emergency number supplied (Section 7 A7, FR-9)
 - [ ] Sample PDFs available for tests. A Self-Monitoring Report sample was identified outside the repository. An ETP sample is still needed. Report files stay out of Git.
 - [ ] Hospital administrator named for the Section 12 publish procedure
 - [ ] Azure subscription in Central India available
