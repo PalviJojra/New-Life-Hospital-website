@@ -1,6 +1,5 @@
 :root {
   --color-primary: #0f5c6e;
-  --color-primary-dark: #0b4654;
   --color-primary-soft: #e6f4f7;
   --color-emergency-bg: #991b1b;
   --color-footer-bg: #0f172a;
@@ -25,13 +24,6 @@ body {
   background: var(--color-bg);
 }
 
-h1,
-h2,
-h3 {
-  line-height: 1.25;
-  color: var(--color-text);
-}
-
 a {
   color: var(--color-primary);
 }
@@ -48,20 +40,11 @@ button:focus-visible {
 }
 
 .hero {
-  background: linear-gradient(135deg, #ffffff 0%, var(--color-primary-soft) 100%);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
-  margin-bottom: 1.5rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-primary);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
 }
 
 .lead {
@@ -74,45 +57,8 @@ button:focus-visible {
   font-size: 0.95rem;
 }
 
-.info-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-  padding: 1rem 1.25rem;
-  margin-bottom: 2rem;
-}
-
-.info-strip__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.info-strip__label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-muted);
-}
-
 .section {
-  margin-top: 2.25rem;
-}
-
-.section-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-
-  h2 {
-    margin: 0;
-  }
+  margin-top: 2rem;
 }
 
 .prose {
@@ -135,25 +81,6 @@ button:focus-visible {
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
   padding: 1.25rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-
-  h2,
-  h3 {
-    margin-top: 0.25rem;
-  }
-}
-
-.badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
-  margin-bottom: 0.4rem;
 }
 
 .actions,
@@ -177,26 +104,17 @@ button:focus-visible {
   cursor: pointer;
   border: 1px solid transparent;
   font-size: 0.95rem;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .btn-primary {
   background: var(--color-primary);
   color: #fff;
-
-  &:hover {
-    background: var(--color-primary-dark);
-  }
 }
 
 .btn-secondary {
   background: var(--color-surface);
   color: var(--color-primary);
   border-color: var(--color-primary);
-
-  &:hover {
-    background: var(--color-primary-soft);
-  }
 }
 
 .btn-emergency {
