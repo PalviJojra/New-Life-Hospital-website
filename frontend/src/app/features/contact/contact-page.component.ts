@@ -1,5 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { CONTACT_INFO, HOSPITAL_PROFILE } from '../../content/data/hospital-content';
+import { CONTACT_INFO, HOSPITAL_PROFILE, toTelHref } from '../../content/data/hospital-content';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
@@ -28,12 +28,12 @@ import { SeoService } from '../../core/seo.service';
         <h2>Phone &amp; Email</h2>
         <p>
           <strong>Emergency Helpline:</strong>
-          <a [href]="'tel:' + contact.emergencyPhone">{{ contact.emergencyPhone }}</a>
+          <a [href]="toTelHref(contact.emergencyPhone)">{{ contact.emergencyPhone }}</a>
         </p>
         <p>
           <strong>General Phones:</strong>
           @for (phone of contact.phones; track phone; let last = $last) {
-            <a [href]="'tel:' + phone">{{ phone }}</a>@if (!last) {, }
+            <a [href]="toTelHref(phone)">{{ phone }}</a>@if (!last) {, }
           }
         </p>
         <p>
@@ -48,6 +48,7 @@ export class ContactPageComponent implements OnInit {
   private readonly seo = inject(SeoService);
   protected readonly hospital = HOSPITAL_PROFILE;
   protected readonly contact = CONTACT_INFO;
+  protected readonly toTelHref = toTelHref;
 
   ngOnInit(): void {
     this.seo.update({
