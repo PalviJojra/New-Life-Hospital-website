@@ -1,5 +1,9 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { HOSPITAL_PROFILE, LEADERSHIP_MEMBERS } from '../../content/data/hospital-content';
+import {
+  HOSPITAL_PROFILE,
+  LEADERSHIP_MEMBERS,
+  sortByDisplayOrder,
+} from '../../content/data/hospital-content';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
@@ -35,9 +39,7 @@ import { SeoService } from '../../core/seo.service';
 export class LeadershipPageComponent implements OnInit {
   private readonly seo = inject(SeoService);
   protected readonly hospital = HOSPITAL_PROFILE;
-  protected readonly leaders = [...LEADERSHIP_MEMBERS].sort(
-    (a, b) => a.displayOrder - b.displayOrder,
-  );
+  protected readonly leaders = sortByDisplayOrder(LEADERSHIP_MEMBERS);
 
   ngOnInit(): void {
     this.seo.update({

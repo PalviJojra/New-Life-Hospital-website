@@ -4,7 +4,6 @@ import { SiteLayoutComponent } from './core/layout/site-layout.component';
 @Component({
   imports: [SiteLayoutComponent],
   selector: 'app-root',
-  styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {}

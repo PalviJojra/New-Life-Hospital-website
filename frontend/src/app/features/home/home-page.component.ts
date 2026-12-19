@@ -7,6 +7,8 @@ import {
   FACILITIES,
   HOSPITAL_PROFILE,
   HOSPITAL_SERVICES,
+  sortByDisplayOrder,
+  toTelHref,
 } from '../../content/data/hospital-content';
 import { SeoService } from '../../core/seo.service';
 
@@ -23,7 +25,7 @@ import { SeoService } from '../../core/seo.service';
         <a class="btn btn-primary" routerLink="/departments">Explore Departments</a>
         <a class="btn btn-secondary" routerLink="/doctors">Meet Our Doctors</a>
         <a class="btn btn-secondary" routerLink="/reports">ETP &amp; SMR Reports</a>
-        <a class="btn btn-emergency" [href]="'tel:' + contact.emergencyPhone">
+        <a class="btn btn-emergency" [href]="toTelHref(contact.emergencyPhone)">
           Emergency: {{ contact.emergencyPhone }}
         </a>
       </div>
@@ -32,11 +34,11 @@ import { SeoService } from '../../core/seo.service';
     <section class="info-strip" aria-label="Quick hospital information">
       <div class="info-strip__item">
         <span class="info-strip__label">24/7 Emergency</span>
-        <a [href]="'tel:' + contact.emergencyPhone">{{ contact.emergencyPhone }}</a>
+        <a [href]="toTelHref(contact.emergencyPhone)">{{ contact.emergencyPhone }}</a>
       </div>
       <div class="info-strip__item">
         <span class="info-strip__label">General Enquiries</span>
-        <a [href]="'tel:' + contact.phones[0]">{{ contact.phones[0] }}</a>
+        <a [href]="toTelHref(contact.phones[0])">{{ contact.phones[0] }}</a>
       </div>
       <div class="info-strip__item">
         <span class="info-strip__label">Email</span>
@@ -119,10 +121,11 @@ export class HomePageComponent implements OnInit {
 
   protected readonly hospital = HOSPITAL_PROFILE;
   protected readonly contact = CONTACT_INFO;
-  protected readonly departments = DEPARTMENTS;
-  protected readonly doctors = DOCTORS;
-  protected readonly services = HOSPITAL_SERVICES;
-  protected readonly facilities = FACILITIES;
+  protected readonly toTelHref = toTelHref;
+  protected readonly departments = sortByDisplayOrder(DEPARTMENTS);
+  protected readonly doctors = sortByDisplayOrder(DOCTORS);
+  protected readonly services = sortByDisplayOrder(HOSPITAL_SERVICES);
+  protected readonly facilities = sortByDisplayOrder(FACILITIES);
 
   ngOnInit(): void {
     this.seo.update({
