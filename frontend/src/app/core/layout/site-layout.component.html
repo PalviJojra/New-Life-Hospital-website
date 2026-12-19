@@ -1,0 +1,78 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="emergency-bar">
+    <div class="container emergency-bar__inner">
+      <span class="emergency-bar__label">24/7 Emergency Helpline:</span>
+      <a class="emergency-bar__phone" [href]="'tel:' + contact.emergencyPhone">
+        {{ contact.emergencyPhone }}
+      </a>
+    </div>
+  </div>
+
+  <div class="container header-main">
+    <a class="brand" routerLink="/">
+      <span class="brand__name">{{ hospital.name }}</span>
+      <span class="brand__location">Bari Brahmana, Jammu</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="primary-nav__list">
+        @for (item of navItems; track item.path) {
+          <li>
+            <a
+              class="primary-nav__link"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: item.exact }"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="site-main container">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h2 class="footer-heading">{{ hospital.name }}</h2>
+      <p>{{ contact.addressLines.join(', ') }}</p>
+      <p>{{ contact.city }}, {{ contact.state }} {{ contact.postalCode }}, {{ contact.country }}</p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Contact &amp; Emergency</h2>
+      <p>
+        <strong>Emergency:</strong>
+        <a [href]="'tel:' + contact.emergencyPhone">{{ contact.emergencyPhone }}</a>
+      </p>
+      <p>
+        <strong>Phone:</strong>
+        @for (phone of contact.phones; track phone; let last = $last) {
+          <a [href]="'tel:' + phone">{{ phone }}</a>@if (!last) {, }
+        }
+      </p>
+      <p>
+        <strong>Email:</strong>
+        <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      </p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Quick Links</h2>
+      <ul class="footer-links">
+        <li><a routerLink="/departments">Departments</a></li>
+        <li><a routerLink="/doctors">Doctors</a></li>
+        <li><a routerLink="/reports">ETP &amp; SMR Reports</a></li>
+        <li><a routerLink="/contact">Contact &amp; Directions</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
