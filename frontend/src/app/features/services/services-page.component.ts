@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HOSPITAL_SERVICES, sortByDisplayOrder } from '../../content/data/hospital-content';
+import { HOSPITAL_SERVICES } from '../../content/data/hospital-content';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
@@ -22,7 +22,9 @@ import { SeoService } from '../../core/seo.service';
 })
 export class ServicesPageComponent implements OnInit {
   private readonly seo = inject(SeoService);
-  protected readonly services = sortByDisplayOrder(HOSPITAL_SERVICES);
+  protected readonly services = [...HOSPITAL_SERVICES].sort(
+    (a, b) => a.displayOrder - b.displayOrder,
+  );
 
   ngOnInit(): void {
     this.seo.update({

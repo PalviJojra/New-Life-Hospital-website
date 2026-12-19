@@ -1,21 +1,22 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DEPARTMENTS, HOSPITAL_SERVICES } from '../../content/data/hospital-content';
+import { Department, HospitalService } from '../../content/models/content.models';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
   selector: 'app-service-detail-page',
   imports: [RouterLink],
   template: `
-    @if (service(); as srv) {
+    @if (service) {
       <p><a routerLink="/services">&larr; All Services</a></p>
       <article class="card prose">
-        <h1>{{ srv.name }}</h1>
-        <p>{{ srv.description }}</p>
-        @if (department(); as dept) {
+        <h1>{{ service.name }}</h1>
+        <p>{{ service.description }}</p>
+        @if (department) {
           <p>
             <strong>Department:</strong>
-            <a [routerLink]="['/departments', dept.slug]">{{ dept.name }}</a>
+            <a [routerLink]="['/departments', department.slug]">{{ department.name }}</a>
           </p>
         }
       </article>
@@ -28,26 +29,29 @@ import { SeoService } from '../../core/seo.service';
     }
   `,
 })
-export class ServiceDetailPageComponent {
+export class ServiceDetailPageComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
 
-  readonly slug = input<string>('');
-  protected readonly service = computed(() =>
-    HOSPITAL_SERVICES.find((s) => s.slug === this.slug()),
-  );
-  protected readonly department = computed(() => {
-    const deptSlug = this.service()?.departmentSlug;
-    return deptSlug ? DEPARTMENTS.find((d) => d.slug === deptSlug) : undefined;
-  });
+  protected service?: HospitalService;
+  protected department?: Department;
 
-  constructor() {
-    effect(() => {
-      const srv = this.service();
-      this.seo.update(
-        srv
-          ? { title: srv.name, description: srv.summary, path: `/services/${srv.slug}` }
-          : { title: 'Service Not Found', description: 'The requested service could not be found.' },
-      );
-    });
+  ngOnInit(): void {
+    const slug = this.route.snapshot.paramMap.get('slug');
+    this.service = HOSPITAL_SERVICES.find((s) => s.slug === slug);
+
+    if (this.service) {
+      this.department = DEPARTMENTS.find((d) => d.slug === this.service?.departmentSlug);
+      this.seo.update({
+        title: this.service.name,
+        description: this.service.summary,
+        path: `/services/${this.service.slug}`,
+      });
+    } else {
+      this.seo.update({
+        title: 'Service Not Found',
+        description: 'The requested service could not be found.',
+      });
+    }
   }
 }

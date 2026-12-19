@@ -1,27 +1,28 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DEPARTMENTS, DOCTORS, HOSPITAL_SERVICES } from '../../content/data/hospital-content';
+import { Department, Doctor, HospitalService } from '../../content/models/content.models';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
   selector: 'app-department-detail-page',
   imports: [RouterLink],
   template: `
-    @if (department(); as dept) {
+    @if (department) {
       <p><a routerLink="/departments">&larr; All Departments</a></p>
       <article class="prose">
-        <h1>{{ dept.name }}</h1>
-        @if (dept.locationInHospital) {
-          <p class="muted">{{ dept.locationInHospital }}</p>
+        <h1>{{ department.name }}</h1>
+        @if (department.locationInHospital) {
+          <p class="muted">{{ department.locationInHospital }}</p>
         }
-        <p>{{ dept.description }}</p>
+        <p>{{ department.description }}</p>
       </article>
 
-      @if (doctors().length > 0) {
+      @if (doctors.length > 0) {
         <section class="section">
-          <h2>Doctors in {{ dept.name }}</h2>
+          <h2>Doctors in {{ department.name }}</h2>
           <div class="card-grid">
-            @for (doctor of doctors(); track doctor.slug) {
+            @for (doctor of doctors; track doctor.slug) {
               <article class="card">
                 <h3>
                   <a [routerLink]="['/doctors', doctor.slug]">{{ doctor.fullName }}</a>
@@ -34,11 +35,11 @@ import { SeoService } from '../../core/seo.service';
         </section>
       }
 
-      @if (services().length > 0) {
+      @if (services.length > 0) {
         <section class="section">
           <h2>Related Services</h2>
           <div class="card-grid">
-            @for (service of services(); track service.slug) {
+            @for (service of services; track service.slug) {
               <article class="card">
                 <h3>
                   <a [routerLink]="['/services', service.slug]">{{ service.name }}</a>
@@ -58,30 +59,33 @@ import { SeoService } from '../../core/seo.service';
     }
   `,
 })
-export class DepartmentDetailPageComponent {
+export class DepartmentDetailPageComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
 
-  readonly slug = input<string>('');
-  protected readonly department = computed(() =>
-    DEPARTMENTS.find((d) => d.slug === this.slug()),
-  );
-  protected readonly doctors = computed(() => {
-    const dept = this.department();
-    return dept ? DOCTORS.filter((doc) => doc.departmentSlugs.includes(dept.slug)) : [];
-  });
-  protected readonly services = computed(() => {
-    const dept = this.department();
-    return dept ? HOSPITAL_SERVICES.filter((srv) => srv.departmentSlug === dept.slug) : [];
-  });
+  protected department?: Department;
+  protected doctors: Doctor[] = [];
+  protected services: HospitalService[] = [];
 
-  constructor() {
-    effect(() => {
-      const dept = this.department();
-      this.seo.update(
-        dept
-          ? { title: dept.name, description: dept.summary, path: `/departments/${dept.slug}` }
-          : { title: 'Department Not Found', description: 'The requested department could not be found.' },
+  ngOnInit(): void {
+    const slug = this.route.snapshot.paramMap.get('slug');
+    this.department = DEPARTMENTS.find((d) => d.slug === slug);
+
+    if (this.department) {
+      this.doctors = DOCTORS.filter((doc) => doc.departmentSlugs.includes(this.department!.slug));
+      this.services = HOSPITAL_SERVICES.filter(
+        (srv) => srv.departmentSlug === this.department!.slug,
       );
-    });
+      this.seo.update({
+        title: this.department.name,
+        description: this.department.summary,
+        path: `/departments/${this.department.slug}`,
+      });
+    } else {
+      this.seo.update({
+        title: 'Department Not Found',
+        description: 'The requested department could not be found.',
+      });
+    }
   }
 }

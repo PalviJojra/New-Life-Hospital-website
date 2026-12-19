@@ -1,23 +1,24 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DEPARTMENTS, DOCTORS } from '../../content/data/hospital-content';
+import { Department, Doctor } from '../../content/models/content.models';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
   selector: 'app-doctor-detail-page',
   imports: [RouterLink],
   template: `
-    @if (doctor(); as doc) {
+    @if (doctor) {
       <p><a routerLink="/doctors">&larr; All Doctors</a></p>
       <article class="card prose">
-        <h1>{{ doc.fullName }}</h1>
-        <p class="muted">{{ doc.designation }} &middot; {{ doc.qualifications }}</p>
-        <p><strong>Specialty:</strong> {{ doc.specialty }}</p>
-        <p>{{ doc.bio }}</p>
+        <h1>{{ doctor.fullName }}</h1>
+        <p class="muted">{{ doctor.designation }} &middot; {{ doctor.qualifications }}</p>
+        <p><strong>Specialty:</strong> {{ doctor.specialty }}</p>
+        <p>{{ doctor.bio }}</p>
 
         <h2>Departments</h2>
         <ul>
-          @for (dept of departments(); track dept.slug) {
+          @for (dept of departments; track dept.slug) {
             <li>
               <a [routerLink]="['/departments', dept.slug]">{{ dept.name }}</a>
             </li>
@@ -33,28 +34,31 @@ import { SeoService } from '../../core/seo.service';
     }
   `,
 })
-export class DoctorDetailPageComponent {
+export class DoctorDetailPageComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
 
-  readonly slug = input<string>('');
-  protected readonly doctor = computed(() => DOCTORS.find((d) => d.slug === this.slug()));
-  protected readonly departments = computed(() => {
-    const doc = this.doctor();
-    return doc ? DEPARTMENTS.filter((dept) => doc.departmentSlugs.includes(dept.slug)) : [];
-  });
+  protected doctor?: Doctor;
+  protected departments: Department[] = [];
 
-  constructor() {
-    effect(() => {
-      const doc = this.doctor();
-      this.seo.update(
-        doc
-          ? {
-              title: doc.fullName,
-              description: `${doc.fullName}, ${doc.designation} at New Life Hospital.`,
-              path: `/doctors/${doc.slug}`,
-            }
-          : { title: 'Doctor Not Found', description: 'The requested doctor profile could not be found.' },
+  ngOnInit(): void {
+    const slug = this.route.snapshot.paramMap.get('slug');
+    this.doctor = DOCTORS.find((d) => d.slug === slug);
+
+    if (this.doctor) {
+      this.departments = DEPARTMENTS.filter((dept) =>
+        this.doctor!.departmentSlugs.includes(dept.slug),
       );
-    });
+      this.seo.update({
+        title: this.doctor.fullName,
+        description: `${this.doctor.fullName}, ${this.doctor.designation} at New Life Hospital.`,
+        path: `/doctors/${this.doctor.slug}`,
+      });
+    } else {
+      this.seo.update({
+        title: 'Doctor Not Found',
+        description: 'The requested doctor profile could not be found.',
+      });
+    }
   }
 }

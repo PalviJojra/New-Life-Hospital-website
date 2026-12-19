@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
-import { Component, effect, inject, input, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
 import { REPORT_TYPE_LABELS, ReportDto } from './report.models';
 import { ReportService } from './report.service';
@@ -53,12 +53,12 @@ import { ReportService } from './report.service';
     }
   `,
 })
-export class ReportDetailPageComponent {
+export class ReportDetailPageComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
   protected readonly reportService = inject(ReportService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly seo = inject(SeoService);
 
-  readonly slug = input<string>('');
   protected readonly typeLabels = REPORT_TYPE_LABELS;
   protected readonly loading = signal<boolean>(true);
   protected readonly notFound = signal<boolean>(false);
@@ -66,18 +66,19 @@ export class ReportDetailPageComponent {
   protected readonly report = signal<ReportDto | null>(null);
   protected readonly previewSafeUrl = signal<SafeResourceUrl | null>(null);
 
-  constructor() {
-    effect(() => {
-      this.load(this.slug());
-    });
+  private slug = '';
+
+  ngOnInit(): void {
+    this.slug = this.route.snapshot.paramMap.get('slug') ?? '';
+    this.load();
   }
 
-  protected load(slug = this.slug()): void {
+  protected load(): void {
     this.loading.set(true);
     this.notFound.set(false);
     this.errorMessage.set(null);
 
-    this.reportService.getReportBySlug(slug).subscribe({
+    this.reportService.getReportBySlug(this.slug).subscribe({
       next: (item) => {
         this.report.set(item);
         const url = this.reportService.getPreviewUrl(item.id, item.file.fileId);

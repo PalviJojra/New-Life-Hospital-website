@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DEPARTMENTS, DOCTORS, sortByDisplayOrder } from '../../content/data/hospital-content';
+import { DEPARTMENTS, DOCTORS } from '../../content/data/hospital-content';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
@@ -54,15 +54,15 @@ import { SeoService } from '../../core/seo.service';
 export class DoctorsPageComponent implements OnInit {
   private readonly seo = inject(SeoService);
 
-  protected readonly departments = sortByDisplayOrder(DEPARTMENTS);
+  protected readonly departments = [...DEPARTMENTS].sort(
+    (a, b) => a.displayOrder - b.displayOrder,
+  );
   protected readonly selectedDepartment = signal<string>('all');
 
-  private readonly sortedDoctors = sortByDisplayOrder(DOCTORS);
   protected readonly filteredDoctors = computed(() => {
     const slug = this.selectedDepartment();
-    return slug === 'all'
-      ? this.sortedDoctors
-      : this.sortedDoctors.filter((d) => d.departmentSlugs.includes(slug));
+    const sorted = [...DOCTORS].sort((a, b) => a.displayOrder - b.displayOrder);
+    return slug === 'all' ? sorted : sorted.filter((d) => d.departmentSlugs.includes(slug));
   });
 
   ngOnInit(): void {

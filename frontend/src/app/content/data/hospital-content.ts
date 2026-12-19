@@ -160,12 +160,3 @@ export const PATIENT_INFO_SECTIONS: PatientInfoSection[] = [
     ],
   },
 ];
-
-export function sortByDisplayOrder<T extends { displayOrder: number }>(items: readonly T[]): T[] {
-  return [...items].sort((a, b) => a.displayOrder - b.displayOrder);
-}
-
-export function toTelHref(phone: string): string {
-  return `tel:${phone.replace(/\s+/g, '')}`;
-}
-

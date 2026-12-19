@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { CONTACT_INFO, HOSPITAL_PROFILE, toTelHref } from '../../content/data/hospital-content';
+import { CONTACT_INFO, HOSPITAL_PROFILE } from '../../content/data/hospital-content';
 
 @Component({
   selector: 'app-site-layout',
@@ -11,7 +11,6 @@ import { CONTACT_INFO, HOSPITAL_PROFILE, toTelHref } from '../../content/data/ho
 export class SiteLayoutComponent {
   protected readonly hospital = HOSPITAL_PROFILE;
   protected readonly contact = CONTACT_INFO;
-  protected readonly toTelHref = toTelHref;
 
   protected readonly navItems = [
     { label: 'Home', path: '/', exact: true },

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { describe, expect, it } from 'vitest';
 import { DepartmentDetailPageComponent } from '../departments/department-detail-page.component';
 import { DoctorDetailPageComponent } from './doctor-detail-page.component';
@@ -31,14 +31,20 @@ describe('Doctors & Departments multi-department behavior (Spec 03)', () => {
   });
 
   it('shows a multi-department doctor on both department detail pages', async () => {
-    await TestBed.configureTestingModule({
-      imports: [DepartmentDetailPageComponent],
-      providers: [provideRouter([])],
-    }).compileComponents();
-
-    const fixture = TestBed.createComponent(DepartmentDetailPageComponent);
     for (const slug of ['general-medicine', 'emergency-and-trauma']) {
-      fixture.componentRef.setInput('slug', slug);
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({
+        imports: [DepartmentDetailPageComponent],
+        providers: [
+          provideRouter([]),
+          {
+            provide: ActivatedRoute,
+            useValue: { snapshot: { paramMap: convertToParamMap({ slug }) } },
+          },
+        ],
+      }).compileComponents();
+
+      const fixture = TestBed.createComponent(DepartmentDetailPageComponent);
       fixture.detectChanges();
       const el = fixture.nativeElement as HTMLElement;
       expect(el.textContent).toContain('Dr. Rajesh Sharma');
@@ -48,11 +54,18 @@ describe('Doctors & Departments multi-department behavior (Spec 03)', () => {
   it('shows both department names on a multi-department doctor profile page', async () => {
     await TestBed.configureTestingModule({
       imports: [DoctorDetailPageComponent],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: { paramMap: convertToParamMap({ slug: 'dr-rajesh-sharma' }) },
+          },
+        },
+      ],
     }).compileComponents();
 
     const fixture = TestBed.createComponent(DoctorDetailPageComponent);
-    fixture.componentRef.setInput('slug', 'dr-rajesh-sharma');
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
 

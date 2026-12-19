@@ -1,18 +1,19 @@
-import { Component, computed, effect, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FACILITIES } from '../../content/data/hospital-content';
+import { Facility } from '../../content/models/content.models';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
   selector: 'app-facility-detail-page',
   imports: [RouterLink],
   template: `
-    @if (facility(); as fac) {
+    @if (facility) {
       <p><a routerLink="/facilities">&larr; All Facilities</a></p>
       <article class="card prose">
-        <p class="muted">{{ fac.category }}</p>
-        <h1>{{ fac.name }}</h1>
-        <p>{{ fac.description }}</p>
+        <p class="muted">{{ facility.category }}</p>
+        <h1>{{ facility.name }}</h1>
+        <p>{{ facility.description }}</p>
       </article>
     } @else {
       <section class="card">
@@ -23,20 +24,27 @@ import { SeoService } from '../../core/seo.service';
     }
   `,
 })
-export class FacilityDetailPageComponent {
+export class FacilityDetailPageComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
 
-  readonly slug = input<string>('');
-  protected readonly facility = computed(() => FACILITIES.find((f) => f.slug === this.slug()));
+  protected facility?: Facility;
 
-  constructor() {
-    effect(() => {
-      const fac = this.facility();
-      this.seo.update(
-        fac
-          ? { title: fac.name, description: fac.summary, path: `/facilities/${fac.slug}` }
-          : { title: 'Facility Not Found', description: 'The requested facility could not be found.' },
-      );
-    });
+  ngOnInit(): void {
+    const slug = this.route.snapshot.paramMap.get('slug');
+    this.facility = FACILITIES.find((f) => f.slug === slug);
+
+    if (this.facility) {
+      this.seo.update({
+        title: this.facility.name,
+        description: this.facility.summary,
+        path: `/facilities/${this.facility.slug}`,
+      });
+    } else {
+      this.seo.update({
+        title: 'Facility Not Found',
+        description: 'The requested facility could not be found.',
+      });
+    }
   }
 }
